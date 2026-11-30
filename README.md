@@ -82,6 +82,8 @@ npm run setup:bench
 
 压测与单次多模态实验共用连接、代理规则及本地数据目录。性能结果单独保存，导入的旧报告不会变成原生操作的实测证据。引擎、CLI、GUI、社区 fixture 与原有测试保存在 [integrations/llm-bench/upstream](integrations/llm-bench/upstream)；网页桥接见 [集成文档](integrations/llm-bench/README.md)。stdlib fixture 自测：`python3 integrations/llm-bench/run_fixture_selftests.py`（详见 [社区 fixture](docs/community-fixtures.md)）。
 
+### 异步任务与实时语音
+
 异步任务由本机服务轮询，页面刷新不丢；重启后继续跟踪未完成任务。临时网络或服务错误会退避重试，任务成功后的产物下载也可单独重试，无需重新提交生成。停止本地跟踪不一定取消上游计费。
 
 实时语音须先确认费用，等待厂商确认会话参数后才能录音。在应用内切页时保留会话，自动停止麦克风和播放，可从全局运行栏返回或断开；刷新或关闭网页会断开连接，不能恢复旧远程会话。历史可回放已保存的回复音频和转写，并载入参数新建会话。
