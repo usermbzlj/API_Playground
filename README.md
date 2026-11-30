@@ -95,7 +95,7 @@ npm run setup:bench
 
 ## 配置与数据
 
-`.env.local` 仅用于检测 Key，不会把整份文件注入浏览器。可用名称包括 `DEEPSEEK_API_KEY`、`MINIMAX_API_KEY`、`MOONSHOT_API_KEY`、`MIMO_API_KEY`、`DASHSCOPE_API_KEY`、`ARK_API_KEY`、`TRIPO_API_KEY`、`OPENAI_API_KEY`；以服务定义的 `keyEnv` 为准。
+`.env.local` 仅用于检测 Key，不会把整份文件注入浏览器。可检测的名称：`MOONSHOT_API_KEY`（Kimi）、`MIMO_API_KEY`、`DASHSCOPE_API_KEY`（Qwen / 百炼）、`ARK_API_KEY`（豆包 / 火山方舟）、`TRIPO_API_KEY`、`OPENAI_API_KEY`、`GEMINI_API_KEY` 或 `GOOGLE_API_KEY`、`ANTHROPIC_API_KEY`；以服务定义的 `keyEnv` 为准。DeepSeek、MiniMax 和自定义兼容服务没有对应的环境变量名，请在「连接与 Key」里手动添加或用凭证文件导入。
 
 | 环境变量 | 默认 / 用途 |
 | --- | --- |
@@ -115,7 +115,7 @@ npm run setup:bench
 ## 检查与开发
 
 ```powershell
-npm run check          # 类型 + 目录 + 核心 + 适配 + 隔离后端 + 构建
+npm run check          # 类型 + 目录 + 核心 + 适配 + 导入 + Gemini + 融合 + 工作区 + 隔离后端 + 性能桥接 + 构建
 npm run format:check
 ```
 
