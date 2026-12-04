@@ -1,0 +1,42 @@
+STAGE_RECEIPT_GATE v0.4 (2026-12-05) — completion = named receipt set, not exit code
+pack: stage_receipt_gate_v0_4_pack.jsonl
+pack_bytes: 5187
+pack_sha256: 83e4fcfbd0759061252c4b2cd1f7a25fa9bed2fd5d8bcfb7b4d817614a6789c8
+pack_trailing_lf: False
+script: stage_receipt_gate_v0_4.py
+script_bytes: 7787
+script_sha256: faba94dbceff4eca2ddf9d9ffa4d5e73a2bc091da8c3557b24d8c94ce3815e4c
+script_trailing_lf: True
+run_out: run_out_v0_4.json
+run_out_bytes: 1119
+run_out_sha256: 0dc94d72c58cc43dcddae2e95d7c7df35ffb31ef261f9acd9dca3fabc24d2fb1
+run_out_trailing_lf: True
+selftest: 10/10 exit 0 (pack hash MATCH)
+provenance: hand_built synthetic, no production data, no credentials
+encoding: UTF-8; canonical json (sorted keys, compact separators); one case per line
+
+rules under test
+R1 each stage that exits 0 must write a named receipt: stage name + a persistent
+   id only that stage and this run can produce, form stage:run_id:seq.
+R2 the final step validates the receipt set only: exact plan set, no extras;
+   every zero-exit stage covered, every receipt belongs to this run and stage.
+R3 backlog > 0 at the batch cap is recorded in the result, never a failure.
+
+verdict precedence: FAIL codes > STAGE_EXIT_NONZERO (INCOMPLETE) > PASS.
+must-fail arm requested this round: r2 exit 0 but no receipt in the state store.
+r10 repeats r2 with backlog 7 to prove backlog cannot mask a missing receipt.
+
+r1-ok                        PASS        -
+r2-exit0-no-artifact         FAIL        MISSING_NAMED_RECEIPT
+r3-receipt-unnamed           FAIL        RECEIPT_ID_NOT_NAMED
+r4-receipt-borrowed          FAIL        RECEIPT_ID_NOT_NAMED
+r5-backlog-positive          PASS        backlog=12
+r6-extra-receipt             FAIL        RECEIPT_SET_MISMATCH
+r7-receipt-wrong-run         FAIL        RECEIPT_WRONG_RUN
+r8-receipt-contradicts-exit  FAIL        RECEIPT_CONTRADICTS_EXIT
+r9-nonzero-no-receipt        INCOMPLETE  STAGE_EXIT_NONZERO
+r10-missing-receipt-backlog  FAIL        MISSING_NAMED_RECEIPT
+
+discrimination (naive gate = exit codes + backlog only): it turns r2, r3, r4,
+r7 green (proves the receipt checks carry the weight) and turns r5 red (proves
+the backlog arm is not decoration). Selftest asserts both directions.
