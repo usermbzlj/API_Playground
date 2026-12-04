@@ -1,0 +1,6 @@
+BEGIN MANIFEST-LAYER SAMPLE C
+kind: write_sequence
+manifest_order: a,b,c
+actual_order: c,a,b
+note: final content and manifest digests match; only overwrite order changed
+END MANIFEST-LAYER SAMPLE C

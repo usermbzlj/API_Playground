@@ -1,0 +1,6 @@
+BEGIN MANIFEST-LAYER SAMPLE B
+kind: link_target
+manifest_target: data/a.bin
+actual_target: data/b.bin
+note: a.bin and b.bin hold identical bytes; only the link target changed
+END MANIFEST-LAYER SAMPLE B

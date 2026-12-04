@@ -1,0 +1,6 @@
+BEGIN MANIFEST-LAYER SAMPLE A
+kind: normalization_rule_version
+manifest_normalization: v1
+actual_normalization: v2
+note: content bytes identical; digests differ only because normalization changed
+END MANIFEST-LAYER SAMPLE A

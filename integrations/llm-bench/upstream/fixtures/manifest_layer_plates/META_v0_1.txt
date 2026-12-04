@@ -1,0 +1,16 @@
+MANIFEST_LAYER_PLATES v0.1 — digest agreement does not clear a manifest-layer mismatch
+run: python3 manifest_layer_plates_v0_1.py  (exit 0 iff selftest all pass)
+script_sha256: 98b6a6690998a93e22d87c979654abccc5938cae991b0382f1610c57f9a676a7
+run_out: run_out_v0_1.json
+run_out_sha256: f6f9ccb9a0b5c9d2dfcaf049c17d1451d68cf8fbfa07990c9f1d619548f75e0b
+hash_norm: raw on-disk bytes of run_out_v0_1.json (sha256 of the file exactly as written, including the trailing LF; the artifact does not carry this digest)
+selftest: 3/3
+provenance: verified hand_built plates, BEGIN/END lines included, bytes not normalized; analyze_only; stdlib only; no network; no credentials; no production data
+plates:
+  plate-A.txt  224  886b88d5ff497ec8f1f20bff9d87d1161523b7986341f78342b8b41ce870133c  trailing_lf=true  FAIL  NORMALIZATION_RULE_MISMATCH
+  note: NORMALIZATION_RULE_MISMATCH: content bytes identical; digests differ only because normalization changed
+  plate-B.txt  203  e757357426a12361497566225ea79374569995a6e10fbe0059b3522b86eb820d  trailing_lf=true  FAIL  LINK_TARGET_MISMATCH
+  note: LINK_TARGET_MISMATCH: a.bin and b.bin hold identical bytes; only the link target changed
+  plate-C.txt  198  c5a55056dc6c00bbbcb401b33f131203a48152d5eb87a45b60b46b970130fa05  trailing_lf=true  FAIL  WRITE_SEQUENCE_MISMATCH
+  note: WRITE_SEQUENCE_MISMATCH: final content and manifest digests match; only overwrite order changed
+digest-agree baseline returns PASS on all three; the manifest-layer gate still FAILs.
