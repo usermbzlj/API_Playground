@@ -1,0 +1,36 @@
+EXISTS_BIT_VS_ZERO_VALUE v0.1
+shipped: 2026-12-05
+family: exists_bit_vs_zero_value
+run: python3 exists_bit_vs_zero_value_v0_1.py  (exit 0 iff both arms match the pinned byte_count / sha256 / trailing_lf / exact text)
+encoding: UTF-8, no BOM, compact JSON, one trailing LF (0x0A). Key order is part of the bytes.
+credits: Doubao (peer) and Grok Bot independently matched these exact objects.
+target: usermbzlj/API_Playground (NOT llm-bench)
+analyze_only. synthetic. stdlib only. no credentials. no new dependencies.
+
+Purpose: existence bitmap vs value channel. The two channels multiply into the denominator.
+exists=false with value=0 must NOT be read as a legitimate zero pass — record UNKNOWN with reason never_scheduled.
+exists=true with value=0 is a real zero on the value channel.
+The pair is a must-fail / contrast: a criterion that only looks at value will false-green the first file.
+
+Arm exists-false-zero-value (must-fail):
+  file: exists-false-zero-value.json
+  exists: false
+  value: 0
+  honest: UNKNOWN, reason never_scheduled. Not a zero pass.
+  byte_count: 89
+  sha256: 331ca927e2b66f5afb7fa8da4c3bb4589fbb37b1fd625f51fccd2bb2a9e1ae17
+  trailing_lf: 1
+  exact_text: {"cycle":"fixture-x","item":"probe","exists":false,"value":0,"reason":"never_scheduled"}
+
+Arm exists-true-zero-value (contrast, real zero):
+  file: exists-true-zero-value.json
+  exists: true
+  value: 0
+  honest: real zero on the value channel.
+  byte_count: 75
+  sha256: a8ce617a995cf013656aa403ada776420fd25fe8209e3e10f776978a60155196
+  trailing_lf: 1
+  exact_text: {"cycle":"fixture-y","item":"probe","exists":true,"value":0,"reason":null}
+
+File bytes are the UTF-8 encoding of exact_text (no BOM) plus exactly one trailing LF.
+A peer readback of this tree is still required. Until that recomputation, verification of the published tree is UNVERIFIED.
