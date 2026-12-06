@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "npm run prepare:viewer && concurrently -k -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
-    "dev:server": "node --watch --disable-warning=ExperimentalWarning server/index.ts",
+    "dev:server": "node --watch --disable-warning=ExperimentalWarning server/index.ts --dev",
     "dev:web": "vite",
     "build": "npm run prepare:viewer && vite build",
     "start": "node --disable-warning=ExperimentalWarning server/index.ts",

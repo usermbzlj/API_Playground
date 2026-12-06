@@ -13,6 +13,8 @@ npm run format:check
 
 `npm run check` 覆盖类型、目录、请求构建、原生适配、凭证导入、Gemini、融合、工作区状态、隔离后端、性能桥接与生产构建。测试使用临时数据库、模拟凭证和本地 HTTP/WS 服务；不会访问私人工作区或执行付费推理。
 
+2026-12-06 在 Linux（Node.js 24.23.0、npm 11.21.3、Python 3.12.3）上重新跑过 `npm run check`、`npm run format:check` 和 `python3 integrations/llm-bench/run_fixture_selftests.py`，均退出 0。当时 main 上的 fixture 自测是 100/100。同一次用构建后的页面打开了探索、DeepSeek 对话的请求预览、连接页和性能评测页，浏览器没有报错。这次没有用真实厂商 Key，也没有在 Windows 上重测。下面 2026-10-25 的记录仍然有效，不要把它理解成今晚又做了一遍付费验收。
+
 2026-10-25 的 v0.4.0 完整检查退出 0：12 项核心、24 项原生适配、7 项导入、13 项 Gemini、3 项融合、9 项工作区、57 项隔离后端检查，以及性能桥接回归与保留的 54 项 Python 上游测试；生产构建、格式检查与 `git diff --check` 均退出 0。v0.4.0 新增的 13 个操作只有请求/响应契约测试和文档依据，没有真实 Key 调用，状态仍为 `documented`。检查中修复了压测夹具在 localhost 同时解析 IPv4/IPv6 时的绑定与固定 IP 顺序问题（测试服双栈 + 优先 IPv4 固定），不涉及外部付费调用。
 
 ## 主要检查范围

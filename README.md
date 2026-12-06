@@ -1,12 +1,14 @@
 # PrismLab · 原生 AI API 实验室
 
-本地运行的多模态 API 游乐场。按厂商或玩法发现能力，从友好表单进入原生参数、实际请求与事件，再保存、复用和并排比较实验。优先国内服务，保留各家的协议与能力差异。
+本地运行的多模态 API 游乐场。按厂商或玩法发现能力，从友好表单进入原生参数、实际请求与事件，再保存、复用和并排比较实验。优先国内服务，保留各家的协议与能力差异。没有账号，也不会部署到公网。
+
+先看 [交付说明](docs/交付说明.md)：怎么在自己电脑上打开、打开后会看到什么、哪些已经能用、哪些还没有用真实 Key 验收。
 
 融合了原 API Playground 的原生执行与本机持久化、PrismLab 的能力图谱与四层调用视图，以及 vendored [llm-bench](https://github.com/usermbzlj/llm-bench) 性能引擎与 **社区 co-review fixture**（false-green、relay 语义等）。引擎与夹具均以本仓库 `integrations/llm-bench/` 为唯一交付面；独立 llm-bench 仓不再承接新 fixture。见 [融合说明](docs/fusion.md) 与 [社区 fixture](docs/community-fixtures.md)。
 
 ## 启动
 
-要求 Node.js **24 或以上**；本轮验证环境为 Node 26.12.0 / npm 12.2.0 / Windows。
+要求 Node.js **24 或以上**。2026-12-06 在 Linux 上用 Node.js 24.23.0、npm 11.21.3 按下面的步骤启动，并通过了自动检查。更早的 Windows 记录（Node.js 26.12.0、npm 12.2.0）见 [验证说明](docs/verification.md)，这次没有在 Windows 上重测。
 
 ```powershell
 npm ci
@@ -149,6 +151,7 @@ npm run format:check
 
 | 文档 | 讲什么 |
 | --- | --- |
+| [交付说明](docs/交付说明.md) | 怎么打开、会看到什么、已经能用什么、还没验收什么 |
 | [覆盖清单](docs/provider-coverage.md) | 各厂商已适配的模型、操作、官方来源与验证状态 |
 | [Gemini 覆盖](docs/gemini-coverage.md) | Gemini 原生能力与验收边界 |
 | [验证与待验收](docs/verification.md) | 自动检查覆盖什么，哪些还没有真实 Key 验收 |

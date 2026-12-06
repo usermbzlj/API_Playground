@@ -618,7 +618,19 @@ if (existsSync(DIST)) {
 }
 
 const server = serve({ fetch: app.fetch, port: PORT, hostname: HOST }, (info) => {
-  console.log(`API Playground 本地服务已启动：http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${info.port}`);
+  const shownHost = HOST === '0.0.0.0' ? 'localhost' : HOST;
+  // `--dev` 只加在 npm run dev 上。node --watch 不会把 --watch 留在子进程的 execArgv 里。
+  const devPage = process.argv.includes('--dev');
+  if (devPage) {
+    console.log(`PrismLab 本地服务已启动：http://${shownHost}:${info.port}`);
+    console.log('开发页面请打开 Vite 显示的地址，通常是 http://localhost:5173/#/explore');
+  } else if (existsSync(DIST)) {
+    console.log(`PrismLab 已启动。在浏览器打开 http://${shownHost}:${info.port}/#/explore`);
+  } else {
+    console.log(
+      `PrismLab 本地服务已启动：http://${shownHost}:${info.port}。还没有构建好的页面。请使用 npm run dev，或先 npm run build 再 npm start。`,
+    );
+  }
   const p = proxyUrl();
   console.log(
     p
