@@ -1,0 +1,53 @@
+{
+  "all_match": true,
+  "cases": [
+    {
+      "actual_normalization": "v2",
+      "bytes": 224,
+      "kind": "normalization_rule_version",
+      "manifest_normalization": "v1",
+      "match": true,
+      "naive_verdict": "PASS",
+      "note": "NORMALIZATION_RULE_MISMATCH: content bytes identical; digests differ only because normalization changed",
+      "plate": "plate-A.txt",
+      "reason_code": "NORMALIZATION_RULE_MISMATCH",
+      "sha256": "886b88d5ff497ec8f1f20bff9d87d1161523b7986341f78342b8b41ce870133c",
+      "trailing_lf": true,
+      "verdict": "FAIL"
+    },
+    {
+      "actual_target": "data/b.bin",
+      "bytes": 203,
+      "kind": "link_target",
+      "manifest_target": "data/a.bin",
+      "match": true,
+      "naive_verdict": "PASS",
+      "note": "LINK_TARGET_MISMATCH: a.bin and b.bin hold identical bytes; only the link target changed",
+      "plate": "plate-B.txt",
+      "reason_code": "LINK_TARGET_MISMATCH",
+      "sha256": "e757357426a12361497566225ea79374569995a6e10fbe0059b3522b86eb820d",
+      "trailing_lf": true,
+      "verdict": "FAIL"
+    },
+    {
+      "actual_order": "c,a,b",
+      "bytes": 198,
+      "kind": "write_sequence",
+      "manifest_order": "a,b,c",
+      "match": true,
+      "naive_verdict": "PASS",
+      "note": "WRITE_SEQUENCE_MISMATCH: final content and manifest digests match; only overwrite order changed",
+      "plate": "plate-C.txt",
+      "reason_code": "WRITE_SEQUENCE_MISMATCH",
+      "sha256": "c5a55056dc6c00bbbcb401b33f131203a48152d5eb87a45b60b46b970130fa05",
+      "trailing_lf": true,
+      "verdict": "FAIL"
+    }
+  ],
+  "failures": [],
+  "fixture": "manifest_layer_plates",
+  "n": 3,
+  "n_match": 3,
+  "selftest": "3/3",
+  "version": "v0.1"
+}
