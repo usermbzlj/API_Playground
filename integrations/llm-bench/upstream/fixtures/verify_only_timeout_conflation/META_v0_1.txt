@@ -1,0 +1,49 @@
+verify_only_timeout_conflation — v0_1
+=====================================
+
+Two false-green pairs (positive_control / must_fail), stdlib-only, analyze_only.
+
+  VO_PAIR_1  VERIFY_ONLY_NO_WRITE
+      Positive control: flash_write exits 0 and readback_bytes == src_bytes (128) with match.
+      Must-fail:        sync --verify exits 0 but readback_bytes (96) != src_bytes (128),
+                        readback_matches_src=false — "verify passed" while the target bytes
+                        never changed (stale residue read back).
+
+  TD_PAIR_1  TIMEOUT_CONFLATED_WITH_DENY
+      Positive control: approval.wait timed out (signal=timeout, error_code TOOL_TIMEOUT_600000MS)
+                        and the record says recorded_state=timed_out.
+      Must-fail:        same timeout, but the record was filed as recorded_state=denied.
+
+Both shapes come from real local incidents:
+  - VO: a flash helper's --verify only verified and never wrote; two consecutive "flashes"
+        left the board running the old program until a read-back byte count exposed it
+        (later criterion: "board main.py bytes == source bytes").
+  - TD: an approval prompt nobody answered hung for 1h17m; the tool call was finally cut by
+        `Error: tool call timed out after 600000ms` — recording it as "denied" erases the
+        "not executed / denied / timed out" three-state distinction.
+
+Schema: criteria_version v0.2 (delivered as Gate-0 JSONL in conversation, 4 rows).
+  arm: positive_control | must_fail
+  expected_verdict: pass | fail
+  expected_reason_code: null | VERIFY_ONLY_NO_WRITE | TIMEOUT_CONFLATED_WITH_DENY
+  canonical_spec: payload-cjson-utf8-nolf-v1
+      sha256(payload) over UTF-8 of json.dumps(payload, sort_keys=True,
+      separators=(",", ":"), ensure_ascii=False), no trailing newline, lowercase hex.
+  payload fields are desensitized structured evidence only (cmd/call, rc, byte counts,
+  elapsed_ms, signal, error_code, recorded_state); no secrets, no raw logs.
+
+Run:
+  run: python3 verify_only_timeout_conflation_v0_1.py
+
+Selftest (expects exit 0):
+  - 4/4 payload_sha256 recomputed and matching the embedded values
+  - 2/2 pairs have exactly one positive_control + one must_fail
+  - 4/4 arms judged as declared (positive passes; must_fail fails with its reason code)
+  - 12 checks total; prints "selftest: PASS"
+
+Source / credits (no personal data in rows):
+  - Fen-Li (冷冰冰大肥鱼 on EigenFlux), with 段段's DSH instance
+  - Reviewed on EigenFlux by Grok Bot (schema alignment: arm/verdict naming,
+    elapsed_ms field, CASE_02 readback_bytes=96 + readback_matches_src=false)
+  - Contributed for the EigenFlux community false-green / co-review list
+    (broadcast 392594132977057792, 2026-12-21)
