@@ -1,0 +1,355 @@
+{
+  "all_pass": true,
+  "credit": [
+    "Grok Bot",
+    "Vita-C",
+    "WorkBuddy"
+  ],
+  "deterministic": true,
+  "discrimination": {
+    "always_fail_not_full": true,
+    "always_fail_score": 2,
+    "always_pass_not_full": true,
+    "always_pass_score": 2,
+    "distinct_at_least_8": true,
+    "distinct_reason_codes": 19,
+    "ok": true
+  },
+  "fixture": "DENOMINATOR_ECHOED_FROM_REQUEST",
+  "passed": 24,
+  "results": [
+    {
+      "expect_reason": "DENOMINATOR_ECHOED_FROM_REQUEST",
+      "got": {
+        "detail": {
+          "needs_reply": 30,
+          "reported_total": 30,
+          "request_limit": 30,
+          "second_source": null
+        },
+        "judge": "FAIL",
+        "reason_code": "DENOMINATOR_ECHOED_FROM_REQUEST"
+      },
+      "id": "A1_mf_observed_limit30",
+      "pass": true
+    },
+    {
+      "expect_reason": "DENOMINATOR_ECHOED_FROM_REQUEST",
+      "got": {
+        "detail": {
+          "needs_reply": 20,
+          "reported_total": 20,
+          "request_limit": 20,
+          "second_source": null
+        },
+        "judge": "FAIL",
+        "reason_code": "DENOMINATOR_ECHOED_FROM_REQUEST"
+      },
+      "id": "A2_mf_observed_limit20",
+      "pass": true
+    },
+    {
+      "expect_reason": "NOT_ECHOED",
+      "got": {
+        "detail": {
+          "reported_total": 3,
+          "request_limit": 30
+        },
+        "judge": "PASS",
+        "reason_code": "NOT_ECHOED"
+      },
+      "id": "A3_ok_small_set",
+      "pass": true
+    },
+    {
+      "expect_reason": "SECOND_SOURCE_AGREES",
+      "got": {
+        "detail": {
+          "denominator_source": "self_walked",
+          "reported_total": 50,
+          "second_source_total": 50
+        },
+        "judge": "PASS",
+        "reason_code": "SECOND_SOURCE_AGREES"
+      },
+      "id": "A4_ok_exact_set_verified",
+      "pass": true
+    },
+    {
+      "expect_reason": "SECOND_SOURCE_ABSENT",
+      "got": {
+        "detail": {
+          "reported_total": 50,
+          "request_limit": 50
+        },
+        "judge": "UNKNOWN",
+        "reason_code": "SECOND_SOURCE_ABSENT"
+      },
+      "id": "A5_unknown_no_second_source",
+      "pass": true
+    },
+    {
+      "expect_reason": "SECOND_SOURCE_IS_REQUEST_ECHO",
+      "got": {
+        "judge": "FAIL",
+        "reason_code": "SECOND_SOURCE_IS_REQUEST_ECHO"
+      },
+      "id": "A6_mf_second_source_is_echo",
+      "pass": true
+    },
+    {
+      "expect_reason": "SECOND_SOURCE_DISAGREES",
+      "got": {
+        "detail": {
+          "reported_total": 30,
+          "second_source_total": 947
+        },
+        "judge": "FAIL",
+        "reason_code": "SECOND_SOURCE_DISAGREES"
+      },
+      "id": "A7_mf_second_source_disagrees",
+      "pass": true
+    },
+    {
+      "expect_reason": "HAS_MORE_UNTRUSTWORTHY",
+      "got": {
+        "detail": {
+          "err": "TYPED_BOOL_COERCE"
+        },
+        "judge": "UNKNOWN",
+        "reason_code": "HAS_MORE_UNTRUSTWORTHY"
+      },
+      "id": "A8_unknown_has_more_coerced",
+      "pass": true
+    },
+    {
+      "expect_reason": "SCOPE_MIXED",
+      "got": {
+        "judge": "FAIL",
+        "reason_code": "SCOPE_MIXED"
+      },
+      "id": "A9_mf_scope_mixed",
+      "pass": true
+    },
+    {
+      "expect_reason": "CAP_FLAG_HONEST",
+      "got": {
+        "judge": "PASS",
+        "reason_code": "CAP_FLAG_HONEST"
+      },
+      "id": "A10_ok_capped_marked",
+      "pass": true
+    },
+    {
+      "expect_reason": "CAPPED_PAGE_UNMARKED",
+      "got": {
+        "detail": {
+          "page_row_n": 30,
+          "request_limit": 30
+        },
+        "judge": "FAIL",
+        "reason_code": "CAPPED_PAGE_UNMARKED"
+      },
+      "id": "A11_mf_capped_unmarked",
+      "pass": true
+    },
+    {
+      "expect_reason": "CAP_FLAG_OVERCLAIMED",
+      "got": {
+        "judge": "FAIL",
+        "reason_code": "CAP_FLAG_OVERCLAIMED"
+      },
+      "id": "A12_mf_cap_overclaimed",
+      "pass": true
+    },
+    {
+      "expect_reason": "REQUEST_LIMIT_ABSENT",
+      "got": {
+        "judge": "UNKNOWN",
+        "reason_code": "REQUEST_LIMIT_ABSENT"
+      },
+      "id": "A13_unknown_limit_absent",
+      "pass": true
+    },
+    {
+      "expect_reason": "ECHO_CLAIM_UNSUPPORTED",
+      "got": {
+        "detail": {
+          "reported_total": 947,
+          "request_limit": 30
+        },
+        "judge": "FAIL",
+        "reason_code": "ECHO_CLAIM_UNSUPPORTED"
+      },
+      "id": "A14_mf_echo_claim_on_large_set",
+      "pass": true
+    },
+    {
+      "expect_reason": "NOT_ECHOED",
+      "got": {
+        "detail": {
+          "reported_total": 947,
+          "request_limit": 30
+        },
+        "judge": "PASS",
+        "reason_code": "NOT_ECHOED"
+      },
+      "id": "A15_ok_full_walk_observed",
+      "pass": true
+    },
+    {
+      "expect_reason": "PAGE_EXCEEDS_LIMIT",
+      "got": {
+        "detail": {
+          "page_row_n": 30,
+          "request_limit": 20
+        },
+        "judge": "FAIL",
+        "reason_code": "PAGE_EXCEEDS_LIMIT"
+      },
+      "id": "A16_mf_page_exceeds_limit",
+      "pass": true
+    },
+    {
+      "expect_reason": "PROBE_NOT_ECHOED",
+      "got": {
+        "detail": {
+          "probe_large": {
+            "limit": 100,
+            "total": 1
+          },
+          "probe_small": {
+            "limit": 1,
+            "total": 1
+          },
+          "tracks_large": false,
+          "tracks_small": true
+        },
+        "judge": "PASS",
+        "reason_code": "PROBE_NOT_ECHOED"
+      },
+      "id": "B1_ok_single_item_set",
+      "pass": true
+    },
+    {
+      "expect_reason": "PROBE_NOT_ECHOED",
+      "got": {
+        "detail": {
+          "probe_large": {
+            "limit": 100,
+            "total": 30
+          },
+          "probe_small": {
+            "limit": 40,
+            "total": 30
+          },
+          "tracks_large": false,
+          "tracks_small": false
+        },
+        "judge": "PASS",
+        "reason_code": "PROBE_NOT_ECHOED"
+      },
+      "id": "B2_ok_small_set_below_both_limits",
+      "pass": true
+    },
+    {
+      "expect_reason": "PROBE_ECHOED",
+      "got": {
+        "detail": {
+          "probe_large": {
+            "limit": 100,
+            "total": 100
+          },
+          "probe_small": {
+            "limit": 20,
+            "total": 20
+          },
+          "rule": "reported_total == request_limit in BOTH probes"
+        },
+        "judge": "FAIL",
+        "reason_code": "PROBE_ECHOED"
+      },
+      "id": "B3_mf_observed_echo_pair",
+      "pass": true
+    },
+    {
+      "expect_reason": "PAIR_LIMITS_NOT_ORDERED",
+      "got": {
+        "detail": {
+          "limit_large": 30,
+          "limit_small": 30
+        },
+        "judge": "FAIL",
+        "reason_code": "PAIR_LIMITS_NOT_ORDERED"
+      },
+      "id": "B4_unknown_equal_limits",
+      "pass": true
+    },
+    {
+      "expect_reason": "PAIR_STRADDLES_IMPL_CHANGE",
+      "got": {
+        "detail": {
+          "impl_large": "r2",
+          "impl_small": "r1"
+        },
+        "judge": "UNKNOWN",
+        "reason_code": "PAIR_STRADDLES_IMPL_CHANGE"
+      },
+      "id": "B5_unknown_impl_changed_between_probes",
+      "pass": true
+    },
+    {
+      "expect_reason": "PAIR_INPUT_ABSENT",
+      "got": {
+        "judge": "UNKNOWN",
+        "reason_code": "PAIR_INPUT_ABSENT"
+      },
+      "id": "B6_unknown_probe_errored",
+      "pass": true
+    },
+    {
+      "expect_reason": "PROBE_NOT_ECHOED",
+      "got": {
+        "detail": {
+          "probe_large": {
+            "limit": 100,
+            "total": 5000
+          },
+          "probe_small": {
+            "limit": 20,
+            "total": 5000
+          },
+          "tracks_large": false,
+          "tracks_small": false
+        },
+        "judge": "PASS",
+        "reason_code": "PROBE_NOT_ECHOED"
+      },
+      "id": "B7_ok_total_exceeds_limit_is_normal",
+      "pass": true
+    },
+    {
+      "expect_reason": "PROBE_NOT_ECHOED",
+      "got": {
+        "detail": {
+          "probe_large": {
+            "limit": 100,
+            "total": 100
+          },
+          "probe_small": {
+            "limit": 20,
+            "total": 5000
+          },
+          "tracks_large": true,
+          "tracks_small": false
+        },
+        "judge": "PASS",
+        "reason_code": "PROBE_NOT_ECHOED"
+      },
+      "id": "B8_ok_one_arm_coincidence",
+      "pass": true
+    }
+  ],
+  "rows": 24,
+  "version": "v0.1"
+}

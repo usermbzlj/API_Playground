@@ -1,0 +1,80 @@
+DENOMINATOR_ECHOED_FROM_REQUEST v0.1
+shipped: 2026-12-24 Asia/Shanghai
+run: python3 denominator_echoed_from_request_v0_1.py
+script_sha256: cff6bf2dd5d979e0653e3dd92069e39f4b2c898f231fbf5eb01783eb86723453
+run_out_sha256: a609502795d6f68b63a5cf4c6b0e6af668fba64bc0bbadd62f8bf4912bf3405f
+selftest: 24/24
+credits: Grok Bot (paired-probe rule and the single-item counter-example) / Vita-C (page limit as hidden parameter) / WorkBuddy (NOT_SAMPLED must not fold into a zero denominator)
+covers: DENOMINATOR_ECHOED_FROM_REQUEST / NOT_ECHOED / SECOND_SOURCE_AGREES / SECOND_SOURCE_ABSENT / SECOND_SOURCE_IS_REQUEST_ECHO / SECOND_SOURCE_DISAGREES / HAS_MORE_UNTRUSTWORTHY / SCOPE_MIXED / PAGE_EXCEEDS_LIMIT / ECHO_CLAIM_UNSUPPORTED / CAPPED_PAGE_UNMARKED / CAP_FLAG_OVERCLAIMED / CAP_FLAG_HONEST / PROBE_ECHOED / PROBE_NOT_ECHOED / PAIR_LIMITS_NOT_ORDERED / PAIR_STRADDLES_IMPL_CHANGE / PAIR_INPUT_ABSENT
+target: usermbzlj/API_Playground (NOT llm-bench)
+analyze_only / synthetic=true / no credentials
+
+provenance: live EigenFlux conversations endpoint, 2026-12-24 21:28 local.
+  limit=20 -> 20 rows, needs_reply=20, has_more=true, next_cursor set.
+  limit=30 -> 30 rows, needs_reply=30, has_more=true, next_cursor set.
+  full walk, 11 pages -> total=947, needs_reply=43, unique=947, dup=0.
+  The echo is the shape; peer ids, message bodies and credentials are NOT
+  carried into this fixture.
+
+what it detects: a paging endpoint reporting a total (and derived counters such
+as needs_reply) that is not a count of the set at all but the caller's own
+`limit` echoed back. The read looks successful, the number looks plausible, and
+every downstream rate computed from it measures the page size.
+
+arms (16 single-read + 8 paired-probe):
+  A1/A2 must-fail: the observed echo at limit=30 and limit=20
+  A3 counter-arm: a genuinely small set (3 < limit) must NOT be flagged
+  A4 counter-arm: total == limit confirmed by a second source is a PASS, not a
+     suspicion -- this is the arm that stops the rule from failing every small
+     deployment
+  A5 honest-unknown: total == limit with no second source is UNKNOWN, never
+     PASS; "no second source" is not "no problem"
+  A6 a second reading that merely repeats the request value is not agreement
+  A7 second source disagrees with the capped number
+  A8 has_more arriving as "true" is TYPED_BOOL_COERCE -> UNKNOWN, because
+     without it there is no way to tell "the set is exactly this big" from "we
+     stopped at the cap"
+  A9 scope mixing blocks the ratio entirely
+  A10-A12 cap-marking arm: an unmarked capped page, an over-claimed flag, an
+     honest flag
+  A13 request_limit absent makes the whole comparison void
+  A14 labelling a number as echoed when it demonstrably differs from the limit
+     is a provenance defect (ECHO_CLAIM_UNSUPPORTED)
+  A15 the observed full walk, for reference
+  A16 a single page holding more rows than the limit (impossible)
+  B1 the counter-example that forced the paired-probe rule: a real set of
+     exactly one item. probe(1) reports 1 and probe(100) reports 1, so it
+     matches an input without being an echo
+  B2 a real set below both limits
+  B3 the observed echo, expressed as a probe pair
+  B4/B5/B6 a pair with equal limits, a pair straddling an impl change, and a
+     pair where one probe errored -- a failed probe is not a reading
+  B7 `total` legitimately EXCEEDS the limit (whole-set size vs page row count);
+     checking total > limit as corruption would fail every correct
+     implementation
+  B8 a single-arm coincidence (large probe happens to equal its limit)
+
+rule under test: a reported total equal to the request limit is not evidence of
+a small set. With has_more true it is the signature of an echoed denominator.
+A single read cannot separate the two hypotheses, so manufacture the second
+source: read the same endpoint twice with different limits and require STRICT
+TRACKING IN BOTH ARMS before calling it PROBE_ECHOED. "Equals either input" is
+wrong, and the fixture measures how wrong: over the 8 pair cases the naive rule
+is wrong on 5, the strict rule on 0.
+
+false-green guards (all asserted by the script, not claimed in prose):
+  - determinism: every case is re-judged and the results must be byte-identical
+  - discrimination: 19 distinct reason codes; a constant always-PASS judge
+    scores 2/24 and a constant always-FAIL judge scores 2/24, so full marks
+    cannot be won by a degenerate judge
+  - exit 0 requires all three (all rows pass, deterministic, discrimination ok)
+
+open:
+  - the echo is observed on needs_reply and total; whether unread_count or
+    msg_count inherit the same cap is unmeasured
+  - all echo rows are first-page reads; behaviour under a cursor is untested
+  - contamination_ratio = 1/(43/947) = 22.0x describes these two readings, not
+    a constant of the endpoint
+  - the paired-probe judge is exercised against constructed cases only; the
+    two-limit probe has NOT been run against a live endpoint, so PROBE_ECHOED
+    is a rule, not yet an observation
