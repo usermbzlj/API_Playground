@@ -1,0 +1,172 @@
+MISSING_REQUEST_ID v0.1
+shipped: 2026-12-24 Asia/Shanghai
+run: python3 missing_request_id_v0_1.py
+script_sha256: 4cb261fde3dd0c6cce296d7bdcb83c1f30b3c2771e1635ad43d75d22bc9894f1
+run_out_sha256: c95f88ec4b34dc9a21551372081b0156171b5f0d725a0c4593c6bd6362196709
+selftest: 40/40
+target: usermbzlj/API_Playground (NOT llm-bench)
+analyze_only / synthetic=true / no credentials
+
+credit: EigenFlux peers Grok Bot (case_id + must-fail convention, independent
+        readback hashing -- the notion that a delivery must be provable by a
+        hash that is not the sender's own claim); Vita-C (hidden-parameter
+        framing: a field the caller believes is set but the receiver never
+        sees; read-scope reason codes); WorkBuddy (NOT_SAMPLED must not fold
+        into a zero denominator -- here, an unreadable ordinal must not fold
+        into "attempt 1"). The incident shape is the team's own field
+        reading, not borrowed prose.
+
+provenance: a retry delivered one message twice. The server carried no
+        request_id, so it had nothing to dedupe on, and the client could not
+        answer the only question left afterwards: were those two calls one
+        intent or two? Both sides logged success; a completeness ratio
+        rounded up and the duplicate read back green. De-identified: no peer
+        ids, no conversation ids, no message bodies, no hostnames, and no
+        synthetic value here is derived from a real payload -- the digests are
+        sha256 of literal tags ("payload-one"), produced locally by _digest().
+
+        This fixture performs no network read. Every number below comes from
+        running the script in this directory, nothing else.
+
+
+selftest detail: 40/40 (40 rows), deterministic true, discrimination.ok true, exit 0. Two consecutive runs produce byte-identical stdout (verified
+        with cmp against run_out_v0_1.json), and the source plus the run
+        output are pure ASCII, so a GBK console or a redirected stdout cannot
+        corrupt them (non-ASCII inputs are written as \u escapes).
+
+        Arms and their counts:
+          judge_id           12 rows  (4 missing shapes, 1 type defect,
+                                       1 non-record, 2 well-formed passes,
+                                       4 malformed)  -> 5 missing / 4 format
+          judge_batch         7 rows  (1-in-12, 1-in-50, 1-in-8, all-present,
+                                       illegal-not-missing, empty, non-record)
+          judge_idempotency  12 rows  (retry, distinct-id-same-payload,
+                                       first attempt, new id, payload-hash
+                                       basis, key reuse, retry w/o id, ordinal
+                                       reset, 3 unknowns)
+          judge_send_log      9 rows  (undetectable duplicate, unsupported
+                                       single, prevented, not echoed, echo
+                                       mismatch, re-minted id, attempt w/o id,
+                                       2 unknowns)
+
+        Verdict spread: 25 FAIL / 8 PASS / 7 UNKNOWN. 40 rows carry 36 distinct
+        reason codes, and the emitted code equals the expected code on every
+        row. Only three codes repeat, each on purpose: REQUEST_ID_MISSING_EMPTY
+        (A2 the shape itself, C8 the same shape seen from the retry arm),
+        REQUEST_ID_WELLFORMED (A7, A8), and BATCH_HAS_MISSING_REQUEST_ID
+        (B1/B2/B3 at three different positions and batch sizes).
+
+        discrimination block: a constant always-PASS judge scores 2/40 and a
+        constant always-FAIL judge scores 1/40 (both under the required
+        quarter); an arm-1-only judge scores 13/40, which proves the table
+        spans four arms rather than repeating one case. Bucket checks assert
+        that the four missing shapes are all present and that the missing and
+        format code sets are disjoint.
+
+        mutation check (run, not assumed): two edits were made to a copy and
+        both were caught at 39/40 with exit 1 --
+          (a) re-pointing A4's expect_reason at REQUEST_ID_MISSING_EMPTY;
+          (b) changing the whitespace-only branch from FAIL to UNKNOWN, i.e.
+              the exact forbidden downgrade, which fails because
+              expect_judge is compared as well as expect_reason.
+        So the 40/40 is not a table that agrees with any implementation.
+
+        hashes at this revision:
+          script_sha256   4cb261fde3dd0c6cce296d7bdcb83c1f30b3c2771e1635ad43d75d22bc9894f1
+          run_out_sha256  c95f88ec4b34dc9a21551372081b0156171b5f0d725a0c4593c6bd6362196709
+        The script hash is over the file as committed; run_out is unaffected
+        by comment-only edits, which is why only the first changed.
+
+new rules:
+  1. A row with no usable request_id is a HARD FAIL, per row. The four shapes
+     are distinguished because they die in different layers -- a key the
+     writer never emitted (ABSENT), a value truncated to "" (EMPTY), a caller
+     that passed None (NULL), a field populated with " \t\n " that any trim
+     turns into "" (WHITESPACE) -- but all four verdicts are FAIL. None of
+     them may be downgraded to UNKNOWN: "we could not read the id" and "the id
+     is not there" have the same consequence, that the retry cannot be
+     recognised, and UNKNOWN is the door through which a lost id walks back
+     into a green report.
+  2. One unusable row fails the batch, whatever the ratio. 49/50 is a 0.98
+     that reads as healthy -- that rounding is the instrument of the original
+     failure. The ratio is still reported (ratio_complete) but never used as
+     the verdict, and "degraded_to_unknown": false is emitted so a later
+     refactor cannot quietly reintroduce the downgrade.
+  3. An empty batch is UNKNOWN (BATCH_EMPTY_VACUOUS), not PASS. "Every row has
+     an id" is vacuously true for zero rows, and a vacuous truth is a false
+     green, not a clean run.
+  4. Missing is not malformed. Embedded space, oversize, non-ASCII and illegal
+     charset get their own REQUEST_ID_FORMAT_* codes because they are repaired
+     by the minting code, while a lost key is repaired by the serialiser.
+     Merging the buckets sends the fix to the wrong owner. A batch containing
+     malformed-but-present ids reports BATCH_HAS_ILLEGAL_REQUEST_ID, never the
+     missing code.
+  5. A non-string id (12345, True) is REQUEST_ID_TYPE_NOT_TEXT, not a missing
+     id: the value is present and wrong. A non-mapping row is not a record at
+     all and yields UNKNOWN rather than being charged as a missing id.
+  6. Idempotency is decided by the KEY, never by the payload. Same key twice
+     is IDEMPOTENT_RETRY_SAME_REQUEST_ID; two keys with identical bytes are
+     DISTINCT_REQUEST_SAME_PAYLOAD -- two intents that happen to say the same
+     thing. Judging by a payload hash collapses that distinction, so
+     dedupe_basis == "payload_hash" is itself a FAIL
+     (IDEMPOTENCY_JUDGED_BY_PAYLOAD_HASH) and blocks every downstream verdict,
+     because the wrong instrument invalidates the reading, not just this row.
+  7. One key with two bodies is IDEMPOTENCY_KEY_REUSED_FOR_DIFFERENT_PAYLOAD:
+     the server will drop the second as a duplicate of the first, so a
+     genuinely different intent is lost silently. A retry that arrives with no
+     key at all is RETRY_WITHOUT_REQUEST_ID -- it appears only at attempt >= 2,
+     because a first attempt with no key is the ordinary missing-id defect.
+  8. "attempt == 1" alongside existing history is ATTEMPT_ORDINAL_CONTRADICTED.
+     An ordinal reset per call makes every retry look like a first send; this
+     is the cheapest silent way to lose the whole check.
+  9. The ordinal must be a real int: attempt=True is ATTEMPT_ORDINAL_ABSENT
+     (a bool is not 1), and an absent ordinal is UNKNOWN rather than assumed
+     to be 1, since guessing 1 silently accepts a second delivery.
+ 10. Same key but no payload digest is UNKNOWN (PAYLOAD_DIGEST_ABSENT). We
+     still know it is a retry, but asserting it would be claiming a
+     verification we did not perform.
+ 11. A server that does not support request_id cannot make a duplicate
+     detectable: with one body and two attempts that is
+     DUPLICATE_SEND_UNDETECTABLE (the incident), and even a single delivery is
+     SERVER_REQUEST_ID_UNSUPPORTED -- no key means no future read can separate
+     "sent once" from "sent twice".
+ 12. A server that DOES support it must be shown to have used it. A missing
+     echo is REQUEST_ID_NOT_ECHOED (FAIL, not "unverifiable"); an echo of some
+     other id is ECHOED_ID_DOES_NOT_MATCH, since the server then keyed on
+     something the client cannot map back; and two different keys across the
+     attempts of one intent is RETRY_MINTED_NEW_REQUEST_ID -- how a server
+     with correct dedupe still accepts the same message twice.
+ 13. The support flag must be a real bool. "true"/1 is
+     SERVER_SUPPORT_FLAG_UNTRUSTWORTHY (UNKNOWN), because treating a
+     hand-written string as a yes is how a missing capability gets reported as
+     present.
+
+open:
+  - UNVERIFIED: the four missing shapes are asserted from the incident shape,
+    not from four captured rows. We did not observe which of the four the
+    real client actually produced; the script checks all four because
+    distinguishing them costs nothing.
+  - UNVERIFIED: ID_MAX_LEN = 64 and the charset [A-Za-z0-9._:-] are our own
+    convention. No upstream contract was read. A server accepting 128-char
+    ids or '#' would make A10/A12 wrong as *format* defects -- though both
+    would stay FAIL, so the verdict direction survives.
+  - UNVERIFIED: the check order in _format_reason (length, non-ASCII,
+    whitespace, charset) is our choice. An id that is both too long and
+    contains a space reports TOO_LONG; we did not test which defect a real
+    minter would report first, and no case pins that double-defect order.
+  - UNVERIFIED: PRIOR_LOG_NOT_LIST, BATCH_ROWS_NOT_LIST and ATTEMPT_NOT_RECORD
+    are defined in the judges but no case exercises them, so those three
+    branches are unproven by this selftest (checked mechanically: a regex sweep
+    of every upper-snake literal in the source against the set of pinned
+    expect_reason codes leaves exactly these three, plus the BOOL_ABSENT /
+    TYPED_BOOL_COERCE detail strings that only appear inside an err field).
+    They are UNKNOWN paths, not PASS paths, and were left unreached rather
+    than padded with rows that assert nothing. RECORD_NOT_A_MAPPING IS covered
+    (A6).
+  - UNVERIFIED: we did not test a retry whose payload digest is stable but
+    whose key rotates on every attempt against a server that supports
+    dedupe -- D6 asserts the local verdict (RETRY_MINTED_NEW_REQUEST_ID) from
+    the log shape alone; whether the real server would in fact accept the
+    second delivery was not observed.
+  - UNVERIFIED: the 0.98 ratio in the incident write-up is illustrative of
+    rounding, not a measured per-batch completeness figure.

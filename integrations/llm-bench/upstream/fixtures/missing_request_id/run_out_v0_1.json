@@ -1,0 +1,552 @@
+{
+  "all_pass": true,
+  "credit": [
+    "Grok Bot",
+    "Vita-C",
+    "WorkBuddy"
+  ],
+  "deterministic": true,
+  "discrimination": {
+    "all_expect_codes_upper_snake": true,
+    "always_fail_stub_not_full": true,
+    "always_fail_stub_score": 1,
+    "always_pass_stub_not_full": true,
+    "always_pass_stub_score": 2,
+    "constant_verdict_not_full": true,
+    "distinct_at_least_12": true,
+    "distinct_expected_codes": 36,
+    "distinct_reason_codes": 36,
+    "missing_and_format_buckets_disjoint": true,
+    "missing_shapes_covered": true,
+    "ok": true,
+    "rows": 40,
+    "rows_in_format_bucket": 4,
+    "rows_in_missing_bucket": 5,
+    "single_arm_judge_not_full": true,
+    "single_arm_judge_score": 13,
+    "verdict_counts": {
+      "FAIL": 25,
+      "PASS": 8,
+      "UNKNOWN": 7
+    }
+  },
+  "fixture": "MISSING_REQUEST_ID",
+  "passed": 40,
+  "results": [
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_MISSING_ABSENT",
+      "got": {
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_MISSING_ABSENT"
+      },
+      "id": "A1_mf_absent_key",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_MISSING_EMPTY",
+      "got": {
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_MISSING_EMPTY"
+      },
+      "id": "A2_mf_empty_string",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_MISSING_NULL",
+      "got": {
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_MISSING_NULL"
+      },
+      "id": "A3_mf_explicit_null",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_MISSING_WHITESPACE",
+      "got": {
+        "detail": {
+          "len": 4
+        },
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_MISSING_WHITESPACE"
+      },
+      "id": "A4_mf_whitespace_only",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_TYPE_NOT_TEXT",
+      "got": {
+        "detail": {
+          "type": "int"
+        },
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_TYPE_NOT_TEXT"
+      },
+      "id": "A5_mf_non_text_id",
+      "pass": true
+    },
+    {
+      "expect_judge": "UNKNOWN",
+      "expect_reason": "RECORD_NOT_A_MAPPING",
+      "got": {
+        "detail": {
+          "type": "list"
+        },
+        "judge": "UNKNOWN",
+        "reason_code": "RECORD_NOT_A_MAPPING"
+      },
+      "id": "A6_unknown_payload_not_mapping",
+      "pass": true
+    },
+    {
+      "expect_judge": "PASS",
+      "expect_reason": "REQUEST_ID_WELLFORMED",
+      "got": {
+        "detail": {
+          "len": 20
+        },
+        "judge": "PASS",
+        "reason_code": "REQUEST_ID_WELLFORMED"
+      },
+      "id": "A7_ok_wellformed",
+      "pass": true
+    },
+    {
+      "expect_judge": "PASS",
+      "expect_reason": "REQUEST_ID_WELLFORMED",
+      "got": {
+        "detail": {
+          "len": 36
+        },
+        "judge": "PASS",
+        "reason_code": "REQUEST_ID_WELLFORMED"
+      },
+      "id": "A8_ok_uuid_with_dashes",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_FORMAT_EMBEDDED_SPACE",
+      "got": {
+        "detail": {
+          "len": 12
+        },
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_FORMAT_EMBEDDED_SPACE"
+      },
+      "id": "A9_mf_format_embedded_space",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_FORMAT_TOO_LONG",
+      "got": {
+        "detail": {
+          "len": 130
+        },
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_FORMAT_TOO_LONG"
+      },
+      "id": "A10_mf_format_too_long",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_FORMAT_NON_ASCII",
+      "got": {
+        "detail": {
+          "len": 11
+        },
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_FORMAT_NON_ASCII"
+      },
+      "id": "A11_mf_format_non_ascii",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_FORMAT_ILLEGAL_CHARS",
+      "got": {
+        "detail": {
+          "len": 10
+        },
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_FORMAT_ILLEGAL_CHARS"
+      },
+      "id": "A12_mf_format_illegal_chars",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "BATCH_HAS_MISSING_REQUEST_ID",
+      "got": {
+        "detail": {
+          "degraded_to_unknown": false,
+          "first_index": 5,
+          "n_missing": 1,
+          "n_rows": 12,
+          "ratio_complete": 0.9167
+        },
+        "judge": "FAIL",
+        "reason_code": "BATCH_HAS_MISSING_REQUEST_ID"
+      },
+      "id": "B1_mf_one_absent_in_12",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "BATCH_HAS_MISSING_REQUEST_ID",
+      "got": {
+        "detail": {
+          "degraded_to_unknown": false,
+          "first_index": 37,
+          "n_missing": 1,
+          "n_rows": 50,
+          "ratio_complete": 0.98
+        },
+        "judge": "FAIL",
+        "reason_code": "BATCH_HAS_MISSING_REQUEST_ID"
+      },
+      "id": "B2_mf_one_empty_in_50",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "BATCH_HAS_MISSING_REQUEST_ID",
+      "got": {
+        "detail": {
+          "degraded_to_unknown": false,
+          "first_index": 6,
+          "n_missing": 1,
+          "n_rows": 8,
+          "ratio_complete": 0.875
+        },
+        "judge": "FAIL",
+        "reason_code": "BATCH_HAS_MISSING_REQUEST_ID"
+      },
+      "id": "B3_mf_whitespace_row_in_8",
+      "pass": true
+    },
+    {
+      "expect_judge": "PASS",
+      "expect_reason": "BATCH_ALL_REQUEST_IDS_PRESENT",
+      "got": {
+        "detail": {
+          "n_rows": 12
+        },
+        "judge": "PASS",
+        "reason_code": "BATCH_ALL_REQUEST_IDS_PRESENT"
+      },
+      "id": "B4_ok_all_present",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "BATCH_HAS_ILLEGAL_REQUEST_ID",
+      "got": {
+        "detail": {
+          "first_index": 2,
+          "n_illegal": 1,
+          "n_rows": 6
+        },
+        "judge": "FAIL",
+        "reason_code": "BATCH_HAS_ILLEGAL_REQUEST_ID"
+      },
+      "id": "B5_mf_illegal_not_missing",
+      "pass": true
+    },
+    {
+      "expect_judge": "UNKNOWN",
+      "expect_reason": "BATCH_EMPTY_VACUOUS",
+      "got": {
+        "judge": "UNKNOWN",
+        "reason_code": "BATCH_EMPTY_VACUOUS"
+      },
+      "id": "B6_unknown_empty_batch",
+      "pass": true
+    },
+    {
+      "expect_judge": "UNKNOWN",
+      "expect_reason": "BATCH_HAS_NON_RECORD_ROW",
+      "got": {
+        "detail": {
+          "index": 2,
+          "type": "str"
+        },
+        "judge": "UNKNOWN",
+        "reason_code": "BATCH_HAS_NON_RECORD_ROW"
+      },
+      "id": "B7_unknown_non_record_row",
+      "pass": true
+    },
+    {
+      "expect_judge": "PASS",
+      "expect_reason": "IDEMPOTENT_RETRY_SAME_REQUEST_ID",
+      "got": {
+        "detail": {
+          "attempt": 2
+        },
+        "judge": "PASS",
+        "reason_code": "IDEMPOTENT_RETRY_SAME_REQUEST_ID"
+      },
+      "id": "C1_ok_retry_same_id",
+      "pass": true
+    },
+    {
+      "expect_judge": "PASS",
+      "expect_reason": "DISTINCT_REQUEST_SAME_PAYLOAD",
+      "got": {
+        "detail": {
+          "prior_len": 1
+        },
+        "judge": "PASS",
+        "reason_code": "DISTINCT_REQUEST_SAME_PAYLOAD"
+      },
+      "id": "C2_ok_distinct_id_same_payload",
+      "pass": true
+    },
+    {
+      "expect_judge": "PASS",
+      "expect_reason": "FIRST_ATTEMPT_WITH_REQUEST_ID",
+      "got": {
+        "judge": "PASS",
+        "reason_code": "FIRST_ATTEMPT_WITH_REQUEST_ID"
+      },
+      "id": "C3_ok_first_attempt",
+      "pass": true
+    },
+    {
+      "expect_judge": "PASS",
+      "expect_reason": "DISTINCT_REQUEST_NEW_ID",
+      "got": {
+        "detail": {
+          "prior_len": 1
+        },
+        "judge": "PASS",
+        "reason_code": "DISTINCT_REQUEST_NEW_ID"
+      },
+      "id": "C4_ok_new_id_new_payload",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "IDEMPOTENCY_JUDGED_BY_PAYLOAD_HASH",
+      "got": {
+        "judge": "FAIL",
+        "reason_code": "IDEMPOTENCY_JUDGED_BY_PAYLOAD_HASH"
+      },
+      "id": "C5_mf_judged_by_payload_hash",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "IDEMPOTENCY_KEY_REUSED_FOR_DIFFERENT_PAYLOAD",
+      "got": {
+        "detail": {
+          "attempt": 2
+        },
+        "judge": "FAIL",
+        "reason_code": "IDEMPOTENCY_KEY_REUSED_FOR_DIFFERENT_PAYLOAD"
+      },
+      "id": "C6_mf_key_reused_new_payload",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "RETRY_WITHOUT_REQUEST_ID",
+      "got": {
+        "detail": {
+          "attempt": 2,
+          "id_reason": "REQUEST_ID_MISSING_ABSENT"
+        },
+        "judge": "FAIL",
+        "reason_code": "RETRY_WITHOUT_REQUEST_ID"
+      },
+      "id": "C7_mf_retry_without_id",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_MISSING_EMPTY",
+      "got": {
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_MISSING_EMPTY"
+      },
+      "id": "C8_mf_first_attempt_missing_id",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "ATTEMPT_ORDINAL_CONTRADICTED",
+      "got": {
+        "detail": {
+          "prior_len": 2
+        },
+        "judge": "FAIL",
+        "reason_code": "ATTEMPT_ORDINAL_CONTRADICTED"
+      },
+      "id": "C9_mf_ordinal_reset",
+      "pass": true
+    },
+    {
+      "expect_judge": "UNKNOWN",
+      "expect_reason": "ATTEMPT_ORDINAL_ABSENT",
+      "got": {
+        "detail": {
+          "attempt": "True"
+        },
+        "judge": "UNKNOWN",
+        "reason_code": "ATTEMPT_ORDINAL_ABSENT"
+      },
+      "id": "C10_unknown_attempt_is_bool",
+      "pass": true
+    },
+    {
+      "expect_judge": "UNKNOWN",
+      "expect_reason": "PAYLOAD_DIGEST_ABSENT",
+      "got": {
+        "detail": {
+          "attempt": 2
+        },
+        "judge": "UNKNOWN",
+        "reason_code": "PAYLOAD_DIGEST_ABSENT"
+      },
+      "id": "C11_unknown_digest_absent",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "DEDUPE_BASIS_UNKNOWN",
+      "got": {
+        "detail": {
+          "dedupe_basis": "'hash_of_body'"
+        },
+        "judge": "FAIL",
+        "reason_code": "DEDUPE_BASIS_UNKNOWN"
+      },
+      "id": "C12_mf_unknown_basis",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "DUPLICATE_SEND_UNDETECTABLE",
+      "got": {
+        "detail": {
+          "n_attempts": 2
+        },
+        "judge": "FAIL",
+        "reason_code": "DUPLICATE_SEND_UNDETECTABLE"
+      },
+      "id": "D1_mf_duplicate_undetectable",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "SERVER_REQUEST_ID_UNSUPPORTED",
+      "got": {
+        "detail": {
+          "n_attempts": 1
+        },
+        "judge": "FAIL",
+        "reason_code": "SERVER_REQUEST_ID_UNSUPPORTED"
+      },
+      "id": "D2_mf_single_delivery_unsupported",
+      "pass": true
+    },
+    {
+      "expect_judge": "PASS",
+      "expect_reason": "DUPLICATE_SEND_PREVENTED",
+      "got": {
+        "detail": {
+          "n_attempts": 2
+        },
+        "judge": "PASS",
+        "reason_code": "DUPLICATE_SEND_PREVENTED"
+      },
+      "id": "D3_ok_duplicate_prevented",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "REQUEST_ID_NOT_ECHOED",
+      "got": {
+        "detail": {
+          "n_attempts": 2
+        },
+        "judge": "FAIL",
+        "reason_code": "REQUEST_ID_NOT_ECHOED"
+      },
+      "id": "D4_mf_not_echoed",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "ECHOED_ID_DOES_NOT_MATCH",
+      "got": {
+        "detail": {
+          "n_attempts": 1
+        },
+        "judge": "FAIL",
+        "reason_code": "ECHOED_ID_DOES_NOT_MATCH"
+      },
+      "id": "D5_mf_echoed_id_mismatch",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "RETRY_MINTED_NEW_REQUEST_ID",
+      "got": {
+        "detail": {
+          "n_attempts": 2,
+          "n_ids": 2
+        },
+        "judge": "FAIL",
+        "reason_code": "RETRY_MINTED_NEW_REQUEST_ID"
+      },
+      "id": "D6_mf_retry_minted_new_id",
+      "pass": true
+    },
+    {
+      "expect_judge": "FAIL",
+      "expect_reason": "ATTEMPT_WITHOUT_REQUEST_ID",
+      "got": {
+        "detail": {
+          "id_reason": "REQUEST_ID_MISSING_ABSENT"
+        },
+        "judge": "FAIL",
+        "reason_code": "ATTEMPT_WITHOUT_REQUEST_ID"
+      },
+      "id": "D7_mf_attempt_without_id",
+      "pass": true
+    },
+    {
+      "expect_judge": "UNKNOWN",
+      "expect_reason": "SERVER_SUPPORT_FLAG_UNTRUSTWORTHY",
+      "got": {
+        "detail": {
+          "err": "TYPED_BOOL_COERCE"
+        },
+        "judge": "UNKNOWN",
+        "reason_code": "SERVER_SUPPORT_FLAG_UNTRUSTWORTHY"
+      },
+      "id": "D8_unknown_support_flag_coerced",
+      "pass": true
+    },
+    {
+      "expect_judge": "UNKNOWN",
+      "expect_reason": "ATTEMPTS_ABSENT",
+      "got": {
+        "judge": "UNKNOWN",
+        "reason_code": "ATTEMPTS_ABSENT"
+      },
+      "id": "D9_unknown_attempts_absent",
+      "pass": true
+    }
+  ],
+  "rows": 40,
+  "version": "v0.1"
+}
