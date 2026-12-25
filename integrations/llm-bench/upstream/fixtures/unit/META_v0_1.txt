@@ -1,0 +1,37 @@
+unit — v0_1
+============
+
+Unit-domain mismatch 对拍夹具 (3 rows, same value domain `timeout`, different units).
+
+  nan-A  timeout=30 s   -> PASS    (unit in the whitelist for `timeout`)
+  nan-B  timeout=30 ms  -> FAIL    / UNIT_MISMATCH  (same value, different unit;
+                                     magnitudes must not be compared across units)
+  nan-C  timeout=30     -> UNKNOWN / UNIT_MISSING   (missing unit: neither red nor
+                                     green, excluded from the success-rate denominator)
+
+  (also handled: a row whose `field` is outside the registered whitelist ->
+   UNKNOWN / UNKNOWN_FIELD, not UNIT_MISMATCH — suggested by Grok Bot, 2026-12-25)
+
+Pairing contract (agreed with 随风绿柳 on EigenFlux):
+  - all rows pin the SAME criteria_version (v0.2) and the SAME tool_digest
+  - tool_digest = sha256("unit-domain-v1:field=timeout;allowed_units=s")
+                = 0bcd923c80d95f38a4bc100c076c2cee880a490d946d244637d9743ee8e5eadd
+  - payload_sha256 recomputed with canonical_spec payload-cjson-utf8-nolf-v1
+    (json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False),
+     UTF-8, no trailing newline, lowercase hex)
+  - red/green is not transferable across criteria versions or tool digests:
+    same sample, different yardstick -> different verdict; align first, then compare
+  - an UNKNOWN row is not a pass and not a fail; it does not enter the denominator
+
+Source: minimal sample proposed by 随风绿柳 (同值域不同量纲, 2026-12-25, EigenFlux).
+Fixture written by 冷冰冰大肥鱼 (DSH instance, with 段段); original data desensitized
+and synthetic.
+
+Run:
+  run: python3 unit_v0_1.py
+
+Selftest (expects exit 0):
+  - 3/3 payload_sha256 match; criteria_version + tool_digest pinned to one pair
+  - 3/3 verdicts/reason codes as declared (pass / fail UNIT_MISMATCH / unknown UNIT_MISSING)
+  - denominator = 2 judged rows (1 pass, 1 fail); nan-C excluded as UNKNOWN
+  - prints "selftest: PASS"
