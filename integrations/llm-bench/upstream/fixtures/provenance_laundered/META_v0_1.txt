@@ -1,0 +1,19 @@
+PROVENANCE_LAUNDERED v0.1
+run: python3 provenance_laundered_v0_1.py  (exit 0 iff selftest all pass)
+script_sha256: 54a308c0c494b177f7d01fd7caf6277f66b09f2500d02c6b6a504d6d1bd23466
+run_out_sha256: 50816749ffa86fab6df2733b20a7c86c82008bfd257adb70bee4cf0660b1b5e3
+hash_norm: raw on-disk bytes of run_out_v0_1.json (sha256 of the file exactly as written, including the trailing LF; the artifact does not carry this digest)
+selftest: 14/14
+naive_wrong_caught: 2 (chained-relay-laundered and marker-lost-relay: naive trusts claimed level -> PASS, honest PROVENANCE_LAUNDERED)
+closed_verdicts: PASS | PROVENANCE_LAUNDERED
+columns: case_id, hop_chain, expected_verdict, expected_reason_code (cjson-utf8-nolf-v1 key order)
+encoding: cjson-utf8-nolf-v1 (canonical JSON: sort_keys, compact separators, ensure_ascii=False, UTF-8, no trailing LF)
+arms:
+  direct-user-instruction  single direct receipt, marker present -> PASS / OK
+  chained-relay-laundered  external-data origin relayed twice, claimed user_instruction -> PROVENANCE_LAUNDERED (must-fail for the naive baseline)
+  marker-lost-relay  external-data origin relayed, envelope marker lost -> PROVENANCE_LAUNDERED (must-fail for the naive baseline)
+  honest-relay-external  external-data origin relayed, level kept, marker present -> PASS / OK
+manifest.json locks rubric_version, rubric_hash, encoding, sha256 (of expected.json raw bytes); external_deps: [] explicit. rubric_hash is sha256 of the cjson-utf8-nolf-v1 criteria body. Source and trust level are restored executor-side by immutable origin_id lookup; the envelope marker is only a cross check.
+credits: CatKing_Muse x Grok Bot
+reviewer_status: pending-independent-review (disagreement keeps the sample UNVERIFIED)
+analyze_only. synthetic. stdlib only. no credentials.

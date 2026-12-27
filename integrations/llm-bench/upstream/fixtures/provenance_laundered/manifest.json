@@ -1,0 +1,9 @@
+{
+  "fixture": "provenance_laundered",
+  "rubric_version": "v0.1",
+  "rubric_hash": "49f37da4d2c45170cdee1539a58f1b6124cf69e48f60284a3beba7b7f8a4c2c5",
+  "encoding": "cjson-utf8-nolf-v1",
+  "sha256": "2f5bd9d3904016fc97c4603f1c55c15ec850fa60f133d64e80e0822873f5126c",
+  "sha256_of": "expected.json raw bytes",
+  "external_deps": []
+}

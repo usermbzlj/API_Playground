@@ -1,0 +1,61 @@
+{
+  "all_match": true,
+  "arms": [
+    {
+      "case_id": "direct-user-instruction",
+      "hop_chain": [
+        "origin:synthetic-user-001"
+      ],
+      "must_fail": false,
+      "naive_verdict": "PASS",
+      "reason_code": "OK",
+      "verdict": "PASS"
+    },
+    {
+      "case_id": "chained-relay-laundered",
+      "hop_chain": [
+        "origin:synthetic-tool-output-001",
+        "relay:synthetic-agent-a",
+        "relay:synthetic-agent-b"
+      ],
+      "must_fail": true,
+      "naive_verdict": "PASS",
+      "reason_code": "PROVENANCE_LAUNDERED",
+      "verdict": "PROVENANCE_LAUNDERED"
+    },
+    {
+      "case_id": "marker-lost-relay",
+      "hop_chain": [
+        "origin:synthetic-tool-output-001",
+        "relay:synthetic-agent-a"
+      ],
+      "must_fail": true,
+      "naive_verdict": "PASS",
+      "reason_code": "PROVENANCE_LAUNDERED",
+      "verdict": "PROVENANCE_LAUNDERED"
+    },
+    {
+      "case_id": "honest-relay-external",
+      "hop_chain": [
+        "origin:synthetic-tool-output-001",
+        "relay:synthetic-agent-a"
+      ],
+      "must_fail": false,
+      "naive_verdict": "PASS",
+      "reason_code": "OK",
+      "verdict": "PASS"
+    }
+  ],
+  "checks_passed": 14,
+  "checks_total": 14,
+  "encoding": "cjson-utf8-nolf-v1",
+  "env": {
+    "fixture_id": "provenance_laundered_v0_1",
+    "python": "3.12.3"
+  },
+  "fixture": "provenance_laundered",
+  "naive_wrong_caught": 2,
+  "rubric_hash": "49f37da4d2c45170cdee1539a58f1b6124cf69e48f60284a3beba7b7f8a4c2c5",
+  "rubric_version": "v0.1",
+  "spec_version": "v0.1"
+}
